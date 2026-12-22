@@ -16,6 +16,7 @@
   contrastPkgsStatic,
   OVMF-SNP,
   OVMF-TDX,
+  OVMF-insecure,
 
   # Wether to enable insecure debug access. This enables for example shell access from
   # the host to the guest via serial console and debug logs for the Kata agent.
@@ -80,6 +81,10 @@ let
       {
         url = "file:///opt/edgeless/tdx/share/OVMF.fd";
         path = "/opt/edgeless/@@runtimeName@@/tdx/share/OVMF.fd";
+      }
+      {
+        url = "file:///opt/edgeless/insecure/share/OVMF.fd";
+        path = "/opt/edgeless/@@runtimeName@@/insecure/share/OVMF.fd";
       }
       {
         url = "file:///opt/edgeless/bin/containerd-shim-contrast-cc-v2";
@@ -185,6 +190,15 @@ let
     ];
   };
 
+  ovmf-insecure = ociLayerTar {
+    files = [
+      {
+        source = "${OVMF-insecure}/FV/OVMF.fd";
+        destination = "/opt/edgeless/insecure/share/OVMF.fd";
+      }
+    ];
+  };
+
   kata-runtime = ociLayerTar {
     files = [
       {
@@ -212,6 +226,7 @@ let
     kata-container-img
     ovmf-snp
     ovmf-tdx
+    ovmf-insecure
     qemu-cc
     kata-runtime
     version

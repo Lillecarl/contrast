@@ -78,6 +78,7 @@ else
           pause-bundle
           OVMF-SNP
           OVMF-TDX
+          OVMF-insecure
           ;
 
         scripts = cPrev.scripts.overrideScope (
