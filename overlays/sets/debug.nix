@@ -11,6 +11,9 @@ _final: prev: {
       OVMF-TDX = contrastPkgsPrev.OVMF-TDX.override {
         debug = true;
       };
+      OVMF-insecure = contrastPkgsPrev.OVMF-insecure.override {
+        debug = true;
+      };
       contrast = contrastPkgsPrev.contrast.overrideScope (
         _contrastFinal: contrastPrev: {
           node-installer-image = contrastPrev.node-installer-image.override {

@@ -35,12 +35,14 @@ func KataRuntimeConfig(
 		config.Hypervisor["qemu"]["firmware"] = filepath.Join(baseDir, "tdx", "share", "OVMF.fd")
 		// TODO: Migrate our custom calls from vsock to unix socket
 		config.Hypervisor["qemu"]["tdx_quote_generation_service_socket_port"] = 4050
-	case platforms.IsSNP(platform) || platforms.IsInsecure(platform):
-		if !platforms.IsInsecure(platform) {
-			for _, productLine := range []string{"_Milan", "_Genoa", "_Turin"} {
-				for _, annotationType := range []string{"snp_id_block", "snp_id_auth", "snp_guest_policy"} {
-					customContrastAnnotations = append(customContrastAnnotations, annotationType+productLine)
-				}
+	case platforms.IsInsecure(platform):
+		// The SNP firmware (AmdSevX64) refuses to load the kernel without the SEV
+		// hashes table, which QEMU only provides for SEV guests.
+		config.Hypervisor["qemu"]["firmware"] = filepath.Join(baseDir, "insecure", "share", "OVMF.fd")
+	case platforms.IsSNP(platform):
+		for _, productLine := range []string{"_Milan", "_Genoa", "_Turin"} {
+			for _, annotationType := range []string{"snp_id_block", "snp_id_auth", "snp_guest_policy"} {
+				customContrastAnnotations = append(customContrastAnnotations, annotationType+productLine)
 			}
 		}
 
